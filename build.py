@@ -8,6 +8,7 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else "").rstrip("/")
 ROOT = urlparse(BASE).path.rstrip("/") if BASE else ""
 OUT = pathlib.Path("site")
 VERIFY = "RR5wzxcfvOfbp7H8U9NzdB6QViwRUws_CVDc5lX-mXw"
+COUNT = '<script data-goatcounter="https://ulise197.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 e = lambda s: html.escape(str(s), quote=True)
 
 EN = dict(nm="What the world asks", src="Sources", nosrc="General knowledge, no source linked", chk="Last checked", more="More answers", alw="Common questions", det="Read more", ph="Type your question", go="Search", cl="Show all", hit="Answers found", no="No answer here yet for", web="Search Google", ctry="Country", ai="Written with the help of AI. Check the linked source.")
@@ -99,7 +100,7 @@ def page(path, geo, title, desc, body, lastmod, cur=None, front=False, ld=None):
 {head}<style>{CSS}</style></head>
 <body><header><div class="w">{top}</div></header>
 <main class="w">{body}</main>
-<footer><p class="w">{e(t["ai"])}</p></footer>{js}</body></html>""", encoding="utf-8")
+<footer><p class="w">{e(t["ai"])}</p></footer>{js}{COUNT}</body></html>""", encoding="utf-8")
     pages.append((url, lastmod))
 
 def srcs(r):
