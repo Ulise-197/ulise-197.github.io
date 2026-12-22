@@ -10,13 +10,13 @@ OUT = pathlib.Path("site")
 VERIFY = "RR5wzxcfvOfbp7H8U9NzdB6QViwRUws_CVDc5lX-mXw"
 e = lambda s: html.escape(str(s), quote=True)
 
-EN = dict(nm="What the world asks", src="Sources", nosrc="General knowledge, no source linked", chk="Last checked", more="More answers", alw="Common questions", det="Read more", ph="Type your question", go="Search", cl="Show all", hit="Answers found", no="No answer here yet for", web="Search Google", ctry="Country", ai="Answers are written by an AI, Claude, and can contain mistakes. Check anything important at the linked source.")
+EN = dict(nm="What the world asks", src="Sources", nosrc="General knowledge, no source linked", chk="Last checked", more="More answers", alw="Common questions", det="Read more", ph="Type your question", go="Search", cl="Show all", hit="Answers found", no="No answer here yet for", web="Search Google", ctry="Country", ai="Written with the help of AI. Check the linked source.")
 L = {
  "us": dict(EN, l="en-US", n="USA", h="What do you want to know?", d="Short answers on real estate, cars and machinery in the United States.", tp=["Real estate", "Cars", "Machinery"], sl=["real-estate", "cars", "machinery"]),
  "gb": dict(EN, l="en-GB", n="UK", h="What do you want to know?", d="Short answers on property, cars and machinery in the UK.", tp=["Property", "Cars", "Machinery"], sl=["property", "cars", "machinery"]),
- "de": dict(l="de-DE", n="Deutschland", nm="Was die Welt fragt", h="Was möchten Sie wissen?", d="Kurze Antworten zu Immobilien, Autos und Baumaschinen in Deutschland.", tp=["Immobilien", "Autos", "Baumaschinen"], sl=["immobilien", "autos", "baumaschinen"], src="Quellen", nosrc="Allgemeinwissen, ohne Quellenlink", chk="Zuletzt geprüft", more="Weitere Antworten", alw="Häufige Fragen", det="Mehr lesen", ph="Ihre Frage eingeben", go="Suchen", cl="Alle anzeigen", hit="Gefundene Antworten", no="Noch keine Antwort zu", web="Bei Google suchen", ctry="Land", ai="Die Antworten schreibt eine KI, Claude; Fehler sind möglich. Wichtiges bitte in der verlinkten Quelle prüfen."),
- "fr": dict(l="fr-FR", n="France", nm="Ce que le monde demande", h="Que voulez-vous savoir ?", d="Des réponses courtes sur l’immobilier, les voitures et les engins en France.", tp=["Immobilier", "Voitures", "Engins"], sl=["immobilier", "voitures", "engins"], src="Sources", nosrc="Culture générale, sans lien de source", chk="Dernière vérification", more="Autres réponses", alw="Questions fréquentes", det="Lire la suite", ph="Votre question", go="Chercher", cl="Tout afficher", hit="Réponses trouvées", no="Pas encore de réponse pour", web="Chercher sur Google", ctry="Pays", ai="Les réponses sont rédigées par une IA, Claude, et peuvent contenir des erreurs. Vérifiez l’essentiel dans la source indiquée."),
- "ro": dict(l="ro-RO", n="România", nm="Ce întreabă lumea", h="Ce vrei să afli?", d="Răspunsuri scurte despre imobiliare, mașini și utilaje în România.", tp=["Imobiliare", "Mașini", "Utilaje"], sl=["imobiliare", "masini", "utilaje"], src="Surse", nosrc="Cunoștințe generale, fără link la sursă", chk="Verificat ultima dată", more="Alte răspunsuri", alw="Întrebări frecvente", det="Citește mai mult", ph="Scrie întrebarea ta", go="Caută", cl="Arată tot", hit="Răspunsuri găsite", no="Încă nu există răspuns pentru", web="Caută pe Google", ctry="Țara", ai="Răspunsurile sunt scrise de o inteligență artificială, Claude, și pot conține greșeli. Verifică la sursa indicată ce e important."),
+ "de": dict(l="de-DE", n="Deutschland", nm="Was die Welt fragt", h="Was möchten Sie wissen?", d="Kurze Antworten zu Immobilien, Autos und Baumaschinen in Deutschland.", tp=["Immobilien", "Autos", "Baumaschinen"], sl=["immobilien", "autos", "baumaschinen"], src="Quellen", nosrc="Allgemeinwissen, ohne Quellenlink", chk="Zuletzt geprüft", more="Weitere Antworten", alw="Häufige Fragen", det="Mehr lesen", ph="Ihre Frage eingeben", go="Suchen", cl="Alle anzeigen", hit="Gefundene Antworten", no="Noch keine Antwort zu", web="Bei Google suchen", ctry="Land", ai="Mit Hilfe von KI erstellt. Bitte die verlinkte Quelle prüfen."),
+ "fr": dict(l="fr-FR", n="France", nm="Ce que le monde demande", h="Que voulez-vous savoir ?", d="Des réponses courtes sur l’immobilier, les voitures et les engins en France.", tp=["Immobilier", "Voitures", "Engins"], sl=["immobilier", "voitures", "engins"], src="Sources", nosrc="Culture générale, sans lien de source", chk="Dernière vérification", more="Autres réponses", alw="Questions fréquentes", det="Lire la suite", ph="Votre question", go="Chercher", cl="Tout afficher", hit="Réponses trouvées", no="Pas encore de réponse pour", web="Chercher sur Google", ctry="Pays", ai="Rédigé avec l’aide de l’IA. Vérifiez la source indiquée."),
+ "ro": dict(l="ro-RO", n="România", nm="Ce întreabă lumea", h="Ce vrei să afli?", d="Răspunsuri scurte despre imobiliare, mașini și utilaje în România.", tp=["Imobiliare", "Mașini", "Utilaje"], sl=["imobiliare", "masini", "utilaje"], src="Surse", nosrc="Cunoștințe generale, fără link la sursă", chk="Verificat ultima dată", more="Alte răspunsuri", alw="Întrebări frecvente", det="Citește mai mult", ph="Scrie întrebarea ta", go="Caută", cl="Arată tot", hit="Răspunsuri găsite", no="Încă nu există răspuns pentru", web="Caută pe Google", ctry="Țara", ai="Texte realizate cu ajutorul AI. Verifică sursa indicată."),
 }
 MON = {"en-US": "January February March April May June July August September October November December",
  "de-DE": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
@@ -28,6 +28,7 @@ def day(s, l):
     return f"{n} {d}, {y}" if l == "en-US" else f"{d}. {n} {y}" if l == "de-DE" else f"{d} {n} {y}"
 
 TOPICS = ["home", "car", "machine"]
+CH = {"de": "Land auswählen", "fr": "Choisissez votre pays", "ro": "Alege țara"}
 ans = [r for g in L for r in json.load(open(f"data/{g}.json", encoding="utf-8"))]
 
 def slug(s):
@@ -63,7 +64,7 @@ article{border-top:3px solid var(--line);padding:14px 0 24px}h3{font-size:21px;l
 .m{margin-top:8px;color:var(--soft)}.s{margin-top:10px;font-size:15px;color:var(--soft)}.det{display:inline-block;margin-top:6px;padding:8px 0;font-weight:700}
 .one h1{margin:30px 0 18px;font-size:clamp(30px,6vw,46px)}.one{max-width:760px}.a{font-size:21px;font-weight:700;margin-bottom:12px}
 #res{font-size:19px;margin-top:30px}#res a{font-weight:700}[hidden]{display:none!important}
-.home a{display:block;border-top:3px solid var(--line);padding:18px 0;text-decoration:none}.home b{display:block;font-size:27px;line-height:1.2}"""
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;padding-top:26px}.home section{border-bottom:3px solid var(--line);padding:18px 0 24px}.home h2{margin:0;font-size:30px}.home .tp a{background:var(--y);color:var(--k)}"""
 
 JS = """{const T=__T__,q=document.getElementById('q'),R=document.getElementById('res'),A=[...document.querySelectorAll('article')],S=[...document.querySelectorAll('section')];
 const f=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''),X=A.map(a=>[f(a.querySelector('h3').textContent),f(a.textContent)]);
@@ -80,6 +81,7 @@ def page(path, geo, title, desc, body, lastmod, cur=None, front=False, ld=None):
     t = L.get(geo, L["us"])
     nav = "".join(f'<a href="{ROOT}/{k}/" lang="{v["l"]}"{" aria-current=true" if k == geo else ""}>{e(v["n"])}</a>' for k, v in L.items())
     top = f'<a class="nm" href="{ROOT}/{geo + "/" if geo else ""}">{e(t["nm"])}</a><nav class="geo" aria-label="{e(t["ctry"])}">{nav}</nav>'
+    if not geo: top = '<h1 style="margin-top:18px">What the world asks</h1><p style="font-size:19px">Choose your country</p>'
     if front: top += f'<h1>{e(t["h"])}</h1><p>{e(t["d"])}</p>'
     if geo:
         top += (f'<form action="{ROOT}/{geo}/" role="search"><input id="q" name="q" type="search" placeholder="{e(t["ph"])}" aria-label="{e(t["ph"])}" autocomplete="off"><button>{e(t["go"])}</button></form>'
@@ -142,8 +144,9 @@ for g, t in L.items():
     page(f"/{g}/", g, f"{t['nm']} – {t['n']}", t["d"], body, upd, front=True)
 
 page("/", "", L["us"]["nm"], "Short answers on real estate, cars and machinery for the US, UK, Germany, France and Romania.",
-     '<div class="home" style="padding-top:26px"><h1 style="margin-bottom:22px">What the world asks</h1>' + "".join(
-         f'<a href="{ROOT}/{g}/" lang="{t["l"]}"><b>{e(t["n"])}: {e(t["nm"])}</b>{e(t["d"])}</a>' for g, t in L.items()) + "</div>", upd)
+     '<div class="home">' + "".join(
+         f'<section lang="{t["l"]}" data-g="{g}" data-nm="{e(t["nm"])}" data-c="{CH.get(g, "Choose your country")}"><h2><a href="{ROOT}/{g}/">{e(t["n"])}</a></h2><p>{e(t["h"])}</p><nav class="tp">'
+         + "".join(f'<a href="{ROOT}/{g}/{t["sl"][i]}/">{e(t["tp"][i])}</a>' for i in range(3)) + "</nav></section>" for g, t in L.items()) + '''</div><script>{const l=(navigator.language||"").toLowerCase(),s=l=="en-gb"?"gb":l.slice(0,2)=="en"?"us":l.slice(0,2),n=document.querySelector('[data-g="'+s+'"]');if(n){n.parentNode.prepend(n);document.querySelector("h1").textContent=n.dataset.nm;document.querySelector("header p").textContent=n.dataset.c;document.documentElement.lang=n.lang}}</script>''', upd)
 
 if BASE:
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
