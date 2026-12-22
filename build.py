@@ -53,6 +53,7 @@ def page(path, lang, title, desc, body, lastmod=None, ld=None):
     f.write_text(f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<meta name="google-site-verification" content="RR5wzxcfvOfbp7H8U9NzdB6QViwRUws_CVDc5lX-mXw">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {head}<style>{CSS}</style></head>
 <body><header><div class="w"><nav><a href="{ROOT}{home}">{nm}</a>{nav}</nav></div></header>
