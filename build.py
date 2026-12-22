@@ -47,7 +47,7 @@ CSS = """:root{color-scheme:light dark;--bg:#fff;--ink:#16140c;--soft:#5d584a;--
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}h1,h2,h3,p{margin:0;text-wrap:pretty}.w{max-width:1120px;margin:auto;padding:0 18px}
 :focus-visible{outline:3px solid #c8102e;outline-offset:2px}
-header,footer{background:var(--y);color:var(--k)}header{padding:12px 0 26px}footer{padding:22px 0;font-size:16px}
+header,footer{background:var(--y);color:var(--k)}header{padding:12px 0 26px}footer{padding:12px 0;font-size:12px}
 .nm{display:inline-block;padding:10px 0;font-size:19px;font-weight:800;text-decoration:none}
 .geo{display:flex;flex-wrap:wrap;margin:0 -7px}.geo a{padding:10px 7px;font-weight:600;font-size:clamp(14px,3.8vw,17px);text-decoration:none}
 .geo a[aria-current]{background:var(--k);color:#ffd60a}
