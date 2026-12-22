@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 build.py https://ulise-197.github.io/raspunsuri
+      - run: python3 build.py https://ulise-197.github.io
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

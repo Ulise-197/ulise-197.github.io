@@ -11,11 +11,11 @@ NAME = "What the world asks"
 e = lambda s: html.escape(str(s), quote=True)
 
 L = {
- "us": dict(l="en-US", n="USA", h="Answers for the United States", tp=["Real estate", "Cars", "Machinery"], sl=["real-estate", "cars", "machinery"], src="Sources", chk="Last checked", more="More answers", alw="Common questions", ai="Written by an AI, Claude, from the sources above. It can contain mistakes, so check anything important at the source."),
- "gb": dict(l="en-GB", n="UK", h="Answers for the UK", tp=["Property", "Cars", "Diggers and machinery"], sl=["property", "cars", "machinery"], src="Sources", chk="Last checked", more="More answers", alw="Common questions", ai="Written by an AI, Claude, from the sources above. It can contain mistakes, so check anything important at the source."),
- "de": dict(l="de-DE", n="Deutschland", h="Antworten für Deutschland", tp=["Immobilien", "Autos", "Baumaschinen"], sl=["immobilien", "autos", "baumaschinen"], src="Quellen", chk="Zuletzt geprüft", more="Weitere Antworten", alw="Häufige Fragen", ai="Geschrieben von einer KI, Claude, anhand der genannten Quellen. Fehler sind möglich; Wichtiges bitte in der Quelle prüfen."),
- "fr": dict(l="fr-FR", n="France", h="Réponses pour la France", tp=["Immobilier", "Voitures", "Engins et machines"], sl=["immobilier", "voitures", "engins"], src="Sources", chk="Dernière vérification", more="Autres réponses", alw="Questions fréquentes", ai="Rédigé par une IA, Claude, à partir des sources ci-dessus. Des erreurs sont possibles : vérifiez l’essentiel à la source."),
- "ro": dict(l="ro-RO", n="România", h="Răspunsuri pentru România", tp=["Imobiliare", "Mașini", "Utilaje"], sl=["imobiliare", "masini", "utilaje"], src="Surse", chk="Verificat ultima dată", more="Alte răspunsuri", alw="Întrebări frecvente", ai="Scris de o inteligență artificială, Claude, pe baza surselor de mai sus. Pot exista greșeli; verifică la sursă ce e important."),
+ "us": dict(nm="What the world asks", l="en-US", n="USA", h="Answers for the United States", tp=["Real estate", "Cars", "Machinery"], sl=["real-estate", "cars", "machinery"], src="Sources", chk="Last checked", more="More answers", alw="Common questions", ai="Written by an AI, Claude, from the sources above. It can contain mistakes, so check anything important at the source."),
+ "gb": dict(nm="What the world asks", l="en-GB", n="UK", h="Answers for the UK", tp=["Property", "Cars", "Diggers and machinery"], sl=["property", "cars", "machinery"], src="Sources", chk="Last checked", more="More answers", alw="Common questions", ai="Written by an AI, Claude, from the sources above. It can contain mistakes, so check anything important at the source."),
+ "de": dict(nm="Was die Welt fragt", l="de-DE", n="Deutschland", h="Antworten für Deutschland", tp=["Immobilien", "Autos", "Baumaschinen"], sl=["immobilien", "autos", "baumaschinen"], src="Quellen", chk="Zuletzt geprüft", more="Weitere Antworten", alw="Häufige Fragen", ai="Geschrieben von einer KI, Claude, anhand der genannten Quellen. Fehler sind möglich; Wichtiges bitte in der Quelle prüfen."),
+ "fr": dict(nm="Ce que le monde demande", l="fr-FR", n="France", h="Réponses pour la France", tp=["Immobilier", "Voitures", "Engins et machines"], sl=["immobilier", "voitures", "engins"], src="Sources", chk="Dernière vérification", more="Autres réponses", alw="Questions fréquentes", ai="Rédigé par une IA, Claude, à partir des sources ci-dessus. Des erreurs sont possibles : vérifiez l’essentiel à la source."),
+ "ro": dict(nm="Ce întreabă lumea", l="ro-RO", n="România", h="Răspunsuri pentru România", tp=["Imobiliare", "Mașini", "Utilaje"], sl=["imobiliare", "masini", "utilaje"], src="Surse", chk="Verificat ultima dată", more="Alte răspunsuri", alw="Întrebări frecvente", ai="Scris de o inteligență artificială, Claude, pe baza surselor de mai sus. Pot exista greșeli; verifică la sursă ce e important."),
 }
 TOPICS = ["home", "car", "machine"]
 ans = [r for g in L for r in json.load(open(f"data/{g}.json", encoding="utf-8"))]
@@ -48,12 +48,14 @@ def page(path, lang, title, desc, body, lastmod=None, ld=None):
     f = OUT / path.strip("/") / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     foot = L.get(geo, L["us"])["ai"]
+    nm = L.get(geo, L["us"])["nm"]
+    home = f"/{geo}/" if geo in L else "/"
     f.write_text(f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {head}<style>{CSS}</style></head>
-<body><header><div class="w"><nav><a href="{ROOT}/">{NAME}</a>{nav}</nav></div></header>
+<body><header><div class="w"><nav><a href="{ROOT}{home}">{nm}</a>{nav}</nav></div></header>
 <main class="w">{body}</main>
 <footer><p class="w">{e(foot)}</p></footer></body></html>""", encoding="utf-8")
     pages.append((url, lastmod))
@@ -87,7 +89,7 @@ for g, t in L.items():
             others = [x for x in rs if x is not r] + [x for x in mine if x.get("topic") and x["topic"] != k and x["id"] in own]
             u = own[r["id"]]
             ld = {"@context": "https://schema.org", "@type": "Article", "headline": r["q"], "description": r["a"],
-                  "inLanguage": t["l"], "dateModified": r["date"], "author": {"@type": "Organization", "name": NAME},
+                  "inLanguage": t["l"], "dateModified": r["date"], "author": {"@type": "Organization", "name": t["nm"]},
                   "citation": [s[1] for s in r["src"]]}
             if BASE: ld["mainEntityOfPage"] = BASE + u
             page(u, t["l"], r["q"], r["a"][:158],
@@ -97,10 +99,10 @@ for g, t in L.items():
                      f'<li><a href="{ROOT}{own.get(x["id"], hub)}">{e(x["q"])}</a></li>' for x in others) + "</ul>", r["date"], ld)
     rs = [r for r in mine if not r.get("topic")]
     if rs: body += f"<h2>{e(t['alw'])}</h2>" + "".join(map(item, rs))
-    page(f"/{g}/", t["l"], f"{t['h']} | {NAME}", ", ".join(t["tp"]) + ". " + mine[0]["q"], body, upd)
+    page(f"/{g}/", t["l"], f"{t['h']} | {t['nm']}", ", ".join(t["tp"]) + ". " + mine[0]["q"], body, upd)
 
 page("/", "en", NAME, "Short, sourced answers on real estate, cars and machinery for the US, UK, Germany, France and Romania.",
-     f"<h1>{NAME}</h1>" + "".join(f'<h2 lang="{t["l"]}"><a href="{ROOT}/{g}/">{e(t["h"])}</a></h2><p lang="{t["l"]}">{e(", ".join(t["tp"]))}</p>' for g, t in L.items()), upd)
+     f"<h1>{NAME}</h1>" + "".join(f'<h2 lang="{t["l"]}"><a href="{ROOT}/{g}/">{e(t["nm"])}</a></h2><p lang="{t["l"]}">{e(t["h"])}: {e(", ".join(t["tp"]))}</p>' for g, t in L.items()), upd)
 
 if BASE:
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
