@@ -18,10 +18,12 @@ L = {
  "de": dict(l="de-DE", n="Deutschland", nm="Was die Welt fragt", h="Was möchten Sie wissen?", d="Kurze Antworten zu Immobilien, Autos und Baumaschinen in Deutschland.", tp=["Immobilien", "Autos", "Baumaschinen"], sl=["immobilien", "autos", "baumaschinen"], src="Quellen", nosrc="Allgemeinwissen, ohne Quellenlink", chk="Zuletzt geprüft", more="Weitere Antworten", alw="Häufige Fragen", det="Mehr lesen", ph="Ihre Frage eingeben", go="Suchen", cl="Alle anzeigen", hit="Gefundene Antworten", no="Noch keine Antwort zu", web="Bei Google suchen", ctry="Land", ai="Mit Hilfe von KI erstellt. Bitte die verlinkte Quelle prüfen."),
  "fr": dict(l="fr-FR", n="France", nm="Ce que le monde demande", h="Que voulez-vous savoir ?", d="Des réponses courtes sur l’immobilier, les voitures et les engins en France.", tp=["Immobilier", "Voitures", "Engins"], sl=["immobilier", "voitures", "engins"], src="Sources", nosrc="Culture générale, sans lien de source", chk="Dernière vérification", more="Autres réponses", alw="Questions fréquentes", det="Lire la suite", ph="Votre question", go="Chercher", cl="Tout afficher", hit="Réponses trouvées", no="Pas encore de réponse pour", web="Chercher sur Google", ctry="Pays", ai="Rédigé avec l’aide de l’IA. Vérifiez la source indiquée."),
  "ro": dict(l="ro-RO", n="România", nm="Ce întreabă lumea", h="Ce vrei să afli?", d="Răspunsuri scurte despre imobiliare, mașini și utilaje în România.", tp=["Imobiliare", "Mașini", "Utilaje"], sl=["imobiliare", "masini", "utilaje"], src="Surse", nosrc="Cunoștințe generale, fără link la sursă", chk="Verificat ultima dată", more="Alte răspunsuri", alw="Întrebări frecvente", det="Citește mai mult", ph="Scrie întrebarea ta", go="Caută", cl="Arată tot", hit="Răspunsuri găsite", no="Încă nu există răspuns pentru", web="Caută pe Google", ctry="Țara", ai="Texte realizate cu ajutorul AI. Verifică sursa indicată."),
+ "md": dict(l="ru-MD", n="Молдова", nm="Что спрашивает мир", h="Что вы хотите узнать?", d="Короткие ответы о недвижимости, авто и спецтехнике в Молдове.", tp=["Недвижимость", "Авто", "Спецтехника"], sl=["nedvizhimost", "avto", "spetstekhnika"], src="Источники", nosrc="Общие знания, без ссылки на источник", chk="Проверено", more="Другие ответы", alw="Частые вопросы", det="Подробнее", ph="Ваш вопрос", go="Найти", cl="Показать все", hit="Найдено ответов", no="Пока нет ответа на", web="Искать в Google", ctry="Страна", ai="Подготовлено с помощью ИИ. Проверяйте указанный источник."),
 }
 MON = {"en-US": "January February March April May June July August September October November December",
  "de-DE": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
  "fr-FR": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+ "ru-MD": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря",
  "ro-RO": "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie"}
 MON["en-GB"] = MON["en-US"]
 def day(s, l):
@@ -29,11 +31,12 @@ def day(s, l):
     return f"{n} {d}, {y}" if l == "en-US" else f"{d}. {n} {y}" if l == "de-DE" else f"{d} {n} {y}"
 
 TOPICS = ["home", "car", "machine"]
-CH = {"de": "Land auswählen", "fr": "Choisissez votre pays", "ro": "Alege țara"}
+CH = {"de": "Land auswählen", "fr": "Choisissez votre pays", "ro": "Alege țara", "md": "Выберите страну"}
 ans = [r for g in L for r in json.load(open(f"data/{g}.json", encoding="utf-8"))]
 
+RU = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя", "a b v g d e e zh z i y k l m n o p r s t u f kh ts ch sh shch  y  e yu ya".split(" ")))
 def slug(s):
-    s = s.replace("ß", "ss")
+    s = "".join(RU.get(c, c) for c in s.lower().replace("ß", "ss"))
     s = unicodedata.normalize("NFD", s.lower()).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:70].rstrip("-")
 
@@ -69,7 +72,7 @@ article{border-top:3px solid var(--line);padding:14px 0 24px}h3{font-size:21px;l
 
 JS = """{const T=__T__,q=document.getElementById('q'),R=document.getElementById('res'),A=[...document.querySelectorAll('article')],S=[...document.querySelectorAll('section')];
 const f=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''),X=A.map(a=>[f(a.querySelector('h3').textContent),f(a.textContent)]);
-const run=()=>{const v=q.value.trim(),w=f(v).split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>1),min=Math.max(1,w.length*1.2);let n=0;
+const run=()=>{const v=q.value.trim(),w=f(v).split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>1).map(x=>x.length>5?x.slice(0,Math.max(5,x.length-2)):x),min=Math.max(1,w.length*1.2);let n=0;
 A.forEach((a,i)=>{const s=w.reduce((t,x)=>t+(X[i][0].includes(x)?3:X[i][1].includes(x)?1:0),0),ok=!w.length||s>=min;a.hidden=!ok;n+=ok});
 S.forEach(s=>s.hidden=![...s.querySelectorAll('article')].some(a=>!a.hidden));R.hidden=!w.length;R.textContent='';if(!w.length)return;
 R.append(n?T.hit+': '+n+'. ':T.no+' \\u201c'+v+'\\u201d. ');const l=document.createElement('a');if(n){l.href='.';l.textContent=T.cl}else{l.href='https://www.google.com/search?q='+encodeURIComponent(v);l.textContent=T.web}R.append(l)};
@@ -144,10 +147,10 @@ for g, t in L.items():
     if rs: body += f'<section><h2>{e(t["alw"])}</h2>{cards(rs)}</section>'
     page(f"/{g}/", g, f"{t['nm']} – {t['n']}", t["d"], body, upd, front=True)
 
-page("/", "", L["us"]["nm"], "Short answers on real estate, cars and machinery for the US, UK, Germany, France and Romania.",
+page("/", "", L["us"]["nm"], "Short answers on real estate, cars and machinery for the US, UK, Germany, France, Romania and Moldova.",
      '<div class="home">' + "".join(
          f'<section lang="{t["l"]}" data-g="{g}" data-nm="{e(t["nm"])}" data-c="{CH.get(g, "Choose your country")}"><h2><a href="{ROOT}/{g}/">{e(t["n"])}</a></h2><p>{e(t["h"])}</p><nav class="tp">'
-         + "".join(f'<a href="{ROOT}/{g}/{t["sl"][i]}/">{e(t["tp"][i])}</a>' for i in range(3)) + "</nav></section>" for g, t in L.items()) + '''</div><script>{const l=(navigator.language||"").toLowerCase(),s=l=="en-gb"?"gb":l.slice(0,2)=="en"?"us":l.slice(0,2),n=document.querySelector('[data-g="'+s+'"]');if(n){n.parentNode.prepend(n);document.querySelector("h1").textContent=n.dataset.nm;document.querySelector("header p").textContent=n.dataset.c;document.documentElement.lang=n.lang}}</script>''', upd)
+         + "".join(f'<a href="{ROOT}/{g}/{t["sl"][i]}/">{e(t["tp"][i])}</a>' for i in range(3)) + "</nav></section>" for g, t in L.items()) + '''</div><script>{const l=(navigator.language||"").toLowerCase(),s=l=="en-gb"?"gb":l.slice(0,2)=="ru"?"md":l.slice(0,2)=="en"?"us":l.slice(0,2),n=document.querySelector('[data-g="'+s+'"]');if(n){n.parentNode.prepend(n);document.querySelector("h1").textContent=n.dataset.nm;document.querySelector("header p").textContent=n.dataset.c;document.documentElement.lang=n.lang}}</script>''', upd)
 
 if BASE:
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
